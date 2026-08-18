@@ -1,0 +1,196 @@
+Python
+
+1
+
+import pandas as pd
+
+2
+
+from sklearn.model_selection import train_test_split
+
+3
+
+from sklearn.ensemble import RandomForestClassifier
+
+4
+
+from sklearn.metrics import accuracy_score
+
+5
+
+ 
+
+6
+
+# Define explanatory variables
+
+7
+
+X = data[['Age',
+
+8
+
+'Annual_Income',
+
+9
+
+'Previous_Purchases',
+
+10
+
+'Website_Visits',
+
+11
+
+'Time_Spent_Website',
+
+12
+
+'Email_Opened',
+
+13
+
+'Loyalty_Member']]
+
+14
+
+ 
+
+15
+
+# Define response variable
+
+16
+
+y = data['Purchased_Product']
+
+17
+
+ 
+
+18
+
+# Split the data
+
+19
+
+X_train, X_test, y_train, y_test = train_test_split(
+
+20
+
+X, y, test_size=0.30, random_state=123
+
+21
+
+)
+
+22
+
+ 
+
+23
+
+# Create Random Forest model
+
+24
+
+rf_model = RandomForestClassifier(
+
+25
+
+n_estimators=100,
+
+26
+
+random_state=123
+
+27
+
+)
+
+28
+
+ 
+
+29
+
+# Train model
+
+30
+
+rf_model.fit(X_train, y_train)
+
+31
+
+ 
+
+32
+
+# Predict
+
+33
+
+y_pred = rf_model.predict(X_test)
+
+34
+
+ 
+
+35
+
+# Accuracy
+
+36
+
+accuracy = accuracy_score(y_test, y_pred)
+
+37
+
+print("Accuracy:", accuracy)
+
+38
+
+ 
+
+39
+
+# Variable importance
+
+40
+
+importance = pd.DataFrame({
+
+41
+
+'Variable': X.columns,
+
+42
+
+'Importance': rf_model.feature_importances_
+
+43
+
+})
+
+44
+
+ 
+
+45
+
+print(importance.sort_values(
+
+46
+
+by='Importance',
+
+47
+
+ascending=False
+
+48
+
+))
+
+Show more lines
+
