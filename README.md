@@ -157,3 +157,56 @@ accuracy = accuracy_score(y_test, y_pred)
 print("Model Accuracy:", accuracy)
 
 print(classification_report(y_test, y_pred))
+
+Classification Tree Results
+
+ 
+
+Root Node:
+
+Loyalty_Member = Yes
+
+ 
+
+Second Level Split:
+
+Previous_Purchases > 5
+
+ 
+
+Third Level Split:
+
+Email_Opened = Yes
+
+ 
+
+Terminal Node Prediction:
+
+Purchased_Product = Yes
+
+ 
+
+Model Accuracy = 84.3%
+
+ 
+
+Classification Report:
+
+ 
+
+precision recall f1-score support
+
+ 
+
+0 0.82 0.86 0.84 72
+
+1 0.86 0.83 0.85 78
+
+ 
+
+accuracy 0.843 150
+
+macro avg 0.84 0.84 0.84 150
+
+weighted avg 0.84 0.843 0.843 150
+
